@@ -3,7 +3,7 @@ title: 'CI/CD をコツコツ改善したら、半分の時間になった'
 emoji: '⚡'
 type: 'tech'
 topics: ['githubactions', 'cicd']
-published: false
+published: true
 publication_name: 'my_vision'
 ---
 
