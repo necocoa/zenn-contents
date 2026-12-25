@@ -9,7 +9,7 @@ publication_name: 'my_vision'
 
 ## はじめに
 
-MyVision で EM をしている @_necocoa です。日々ゴリゴリ開発しています。
+MyVision で EM をしている[@_necocoa](https://x.com/_necocoa)です。日々ゴリゴリ開発しています。
 
 今月のテーマはサブプロジェクトをいかに片手間に AI でやらせておくかでした。
 ちょうど CI/CD のフラストレーションがたまってきたので、それらを改善した成果発表です！
