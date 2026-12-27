@@ -241,6 +241,7 @@ https://zenn.dev/my_vision/articles/f49b33b4036078
 ## まとめ
 
 2026 年はモバイルアプリのリリースに加えて、Temporal や LiteLLM Proxy など AI Agents を支える基盤づくりが進んだ年でした。
+使う技術は増えましたが、それぞれの役割を分けてシンプルに保つようにしています。
 
 <!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
 
