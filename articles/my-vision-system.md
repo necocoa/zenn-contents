@@ -87,13 +87,13 @@ https://zenn.dev/my_vision/articles/37ea494a629590
 
 staging/local どちらも、そのデータを元に開発を進めることができるため、UX の確認やデバッグが非常にラクです。
 
-また、Ruby・Rails・Gem などほぼ最新になっており、アップデート業も進んでいます。
+また、Ruby・Rails・Gem などほぼ最新になっており、アップデート作業も進んでいます。
 
 ## フロントエンド
 
 ![フロントエンドの構成図](https://static.zenn.studio/user-upload/7daf5dc8428f-20261227.png)
 
-主に Next.js を使っています。InVision のほかに、各ブランドのメディアサイトや企業向け・求職者向け管理画面も開発しています。
+主に Next.js を使っています。InVision のほかに、各ブランドのメディアサイトや採用企業向けの管理画面、求職者向けのプラットフォームも開発しています。
 
 CSR とメディアの一部で ISR を使っています。
 ユーザー体験・表示速度が重要な応募フォームには Astro を使い、バンドルサイズなども最適化しています。
@@ -126,7 +126,7 @@ https://zenn.dev/my_vision/articles/8713fc4fde965c
 
 ![モバイルアプリの構成図](https://static.zenn.studio/user-upload/4774554a9817-20261227.png)
 
-2026 年 07 月に転職したい方向けのモバイルアプリをリリースしました。
+転職したい方向けのモバイルアプリを、2026 年 7 月にリリースしました。
 
 React Native と Expo/EAS を使い、クロスプラットフォームで開発しています。
 
@@ -157,7 +157,8 @@ LLM の入出力のトレースには Langfuse を使い始めています。
 - Workflow: Temporal
 - LLM ゲートウェイ: LiteLLM Proxy
 - LLM のトレース: Langfuse
-- AI: Azure AI Foundry/OpenAI (ChatGPT)
+- AI: Azure AI Foundry
+  - GPT などのモデルを利用
 - サーバ: ECS/Fargate
 - DB: Aurora・RDS/PostgreSQL
 
@@ -169,14 +170,15 @@ AI チャットアシスタントとして、担当候補者や求人のデー�
 
 チャット特有のストリーミング処理などは Vercel AI SDK を使い、Hono のバックエンド側では Tool Calling や添付ファイルの読み取りなどを行っています。
 
-必要な情報は Tool Calling を通して rails のバックエンドから取得する形になっており、チャットマイクロサービスとして運用しています。
+必要な情報は Tool Calling を通して Rails のバックエンドから取得する形になっており、チャットマイクロサービスとして運用しています。
 
 ### 主な技術
 
 - FW: Hono
 - Chat: Vercel AI SDK
 - LLM ゲートウェイ: LiteLLM Proxy
-- AI: Azure AI Foundry/OpenAI (ChatGPT)
+- AI: Azure AI Foundry
+  - GPT などのモデルを利用
 - サーバ: ECS/Fargate
 - DB: Aurora/PostgreSQL
 
@@ -190,7 +192,7 @@ https://ai-sdk.dev/
 - Fluentd (ログ) → BigQuery
 
 のような流れで BigQuery にデータを集約しています。KPI モニタリングやマーケ分析として活用しています。
-サーバのログもすべて BigQuery に送っているので、過去のログも含めて常に検索可能になっています。
+Rails をはじめとした各アプリケーションのログも BigQuery に送っているので、過去のログも含めて常に検索可能になっています。
 
 ## 開発・運用環境
 
