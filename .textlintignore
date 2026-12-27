@@ -1,3 +1,4 @@
 # Ignore specific directories and files
 .claude/**
+AGENTS.md
 CLAUDE.md
