@@ -17,10 +17,11 @@ https://corporate.my-vision.co.jp/
 
 とあるように、**テクノロジーと仕組みを駆使して、支援の質を最大化すること** を目指しています。
 
-![value](https://storage.googleapis.com/zenn-user-upload/701ddcbc4ada-20251224.png)
-_会社紹介資料から_
-
 そのために、取引企業・求人・候補者の選考状況など、転職支援に関わるすべてを管理する社内アプリケーション「**InVision**」を開発しています。
+2026 年からは、採用企業と求職者が直接やりとりできる転職プラットフォームも提供しています。
+
+![InVision と転職プラットフォームの 2 系統のプロダクト](https://static.zenn.studio/user-upload/665bf7bde571-20261227.png)
+_[Engineering Pitch Deck 2026](https://decks.my-vision.co.jp/engineering-pitch-deck)から_
 
 今回は InVision で使っているシステム構成と活用している技術、開発の流れを紹介します！
 
