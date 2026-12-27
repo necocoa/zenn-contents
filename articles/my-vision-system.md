@@ -2,7 +2,7 @@
 title: 'MyVision を支えるシステム構成と AI Agents'
 emoji: '🚀'
 type: 'tech'
-topics: ['rails', 'nextjs', 'fastapi', 'prefect', 'hono']
+topics: ['rails', 'nextjs', 'fastapi', 'temporal', 'hono']
 published: true
 publication_name: 'my_vision'
 ---
@@ -28,7 +28,7 @@ _会社紹介資料から_
 
 まずはインフラと各アプリケーションの全体像です！
 
-![architecture diagram](https://static.zenn.studio/user-upload/3203e814cf4d-20260812.png)
+![MyVision のシステム構成の全体図](https://static.zenn.studio/user-upload/bc81815e0cc8-20261227.png)
 
 ざっくりすると、このような構成になっています。
 
@@ -37,18 +37,20 @@ _会社紹介資料から_
 - バックエンド: Ruby on Rails
 - フロントエンド: Next.js/Astro
 - モバイルアプリ: React Native/Expo
-- AI バックエンド: FastAPI/Prefect
-- インフラ: AWS ECS/Aurora、一部 GCP
+- AI バックエンド: FastAPI/Temporal
+- AI チャット: Hono
+- LLM ゲートウェイ: LiteLLM Proxy
+- インフラ: AWS ECS/Aurora、一部 Google Cloud・Azure
 
 <!-- textlint-enabled -->
 
 ファーストコミットが 2023 年 3 月と新しめのアプリケーションになっています。
 
-全体的にシンプルな構成を保ちつつ、フロントエンドでは一部 Astro を使ったり、AI Agents のワークフロー管理で Prefect を導入したりなど、新しい技術も取り入れています。
+全体的にシンプルな構成を保ちつつ、フロントエンドでは一部 Astro を使ったり、AI Agents のワークフロー管理で Temporal を導入したりなど、新しい技術も取り入れています。
 
 ## バックエンド
 
-![backend](https://static.zenn.studio/user-upload/8d787a29dd94-20260812.png)
+![バックエンドの構成図](https://static.zenn.studio/user-upload/09f5cc9be6a3-20261227.png)
 
 Ruby on Rails を使っており、メインのアプリケーションバックエンドです。
 
@@ -89,7 +91,7 @@ staging/local どちらも、そのデータを元に開発を進めることが
 
 ## フロントエンド
 
-![frontend](https://storage.googleapis.com/zenn-user-upload/58d0242c116d-20251217.png)
+![フロントエンドの構成図](https://static.zenn.studio/user-upload/06a9c1926321-20261227.png)
 
 主に Next.js を使っています。InVision のほかに、各ブランドのメディアサイトや企業向け・求職者向け管理画面も開発しています。
 
@@ -102,8 +104,10 @@ https://zenn.dev/my_vision/articles/f3dcb3e5f04b21
 
 - FW: Next.js/Astro
 - インフラ: Vercel
+- CSS: Tailwind CSS
+  - InVision は Chakra UI から移行中
 - GraphQL Client: Apollo/graphql-codegen
-- ユニットテスト: vitest
+- ユニットテスト: Vitest
 - E2E: Playwright
 
 ### 開発環境
@@ -121,7 +125,7 @@ https://zenn.dev/my_vision/articles/8713fc4fde965c
 
 ## モバイルアプリ
 
-![mobile app](https://static.zenn.studio/user-upload/58d3282717fe-20260812.png)
+![モバイルアプリの構成図](https://static.zenn.studio/user-upload/4774554a9817-20261227.png)
 
 2026 年 07 月に転職したい方向けのモバイルアプリをリリースしました。
 
@@ -130,30 +134,38 @@ React Native と Expo/EAS を使い、クロスプラットフォームで開発
 ### 主な技術
 
 - FW: React Native/Expo
+- CSS: Tailwind CSS
 - GraphQL Client: Apollo/graphql-codegen
-- ユニットテスト: vitest
+- プッシュ通知: Firebase Cloud Messaging
+- ユニットテスト: Vitest
 - E2E: Maestro
 
 ## AI API
 
-![ai api](https://storage.googleapis.com/zenn-user-upload/ed3a00942ff2-20251223.png)
+![AI API の構成図](https://static.zenn.studio/user-upload/fc79dc42334b-20261227.png)
 
 書類不備のチェックや求人のマッチング精度を上げるための構造化など、さまざまな AI Agents が動いています。
 
-API として InVision から呼び出したり、ロングタイムになりがちなエージェントワークフローや定期実行を管理するために Prefect を導入しています。
-ダッシュボードからワークフローの状況を確認できたりと便利です。
+API として InVision から呼び出したり、ロングタイムになりがちなエージェントワークフローや定期実行を管理するために Temporal を導入しています。
+もともとは Prefect を使っていましたが、現在は Temporal への移行を進めています。
+
+また、LLM の呼び出しは LiteLLM Proxy に集約を進めています。
+チームごとの予算や利用額をまとめて管理できます。
+LLM の入出力のトレースには Langfuse を使い始めています。
 
 ### 主な技術
 
 - FW: FastAPI
-- Workflow: Prefect
-- AI: Azure/OpenAI (ChatGPT)
+- Workflow: Temporal
+- LLM ゲートウェイ: LiteLLM Proxy
+- LLM のトレース: Langfuse
+- AI: Azure AI Foundry/OpenAI (ChatGPT)
 - サーバ: ECS/Fargate
-- DB: RDS/PostgreSQL
+- DB: Aurora・RDS/PostgreSQL
 
 ## AI Chat API
 
-![ai chat api](https://static.zenn.studio/user-upload/2a5f12561ac9-20260812.png)
+![AI Chat API の構成図](https://static.zenn.studio/user-upload/4aa37b4d8f8a-20261227.png)
 
 AI チャットアシスタントとして、担当候補者や求人のデータを AI に読ませながら相談・文書生成できる機能を作っています。
 
@@ -165,7 +177,8 @@ AI チャットアシスタントとして、担当候補者や求人のデー�
 
 - FW: Hono
 - Chat: Vercel AI SDK
-- AI: OpenAI (ChatGPT)
+- LLM ゲートウェイ: LiteLLM Proxy
+- AI: Azure AI Foundry/OpenAI (ChatGPT)
 - サーバ: ECS/Fargate
 - DB: Aurora/PostgreSQL
 
@@ -173,9 +186,9 @@ https://ai-sdk.dev/
 
 ## データ分析基盤
 
-![data platform](https://static.zenn.studio/user-upload/9da4b6b3577b-20260812.png)
+![データ分析基盤の構成図](https://static.zenn.studio/user-upload/5c3515ab6e12-20261227.png)
 
-- Aurora → RDS Snapshot → S3(Parquet) → Storage Transfer Service → GCS(Parquet) → BigQuery(raw) → dbt → BigQuery(分析用テーブル)
+- Aurora → S3(Parquet) → Storage Transfer Service → GCS(Parquet) → BigQuery(外部テーブル) → dbt → BigQuery(分析用テーブル)
 - Fluentd (ログ) → BigQuery
 
 のような流れで BigQuery にデータを集約しています。KPI モニタリングやマーケ分析として活用しています。
@@ -183,28 +196,32 @@ https://ai-sdk.dev/
 
 ## 開発・運用環境
 
-![service](https://storage.googleapis.com/zenn-user-upload/8f7083b9e2a6-20251217.png)
+![開発・運用で使っている外部サービス](https://static.zenn.studio/user-upload/eacdcdf2891c-20261227.png)
 
 ### CI/CD
 
 - CI/CD: GitHub Actions
 
-デプロイの流れは Git Flow を採用しており、1 日に 3 回デプロイしています。
+1 日に 5 回前後デプロイしています。
 
-- feature/\* → develop(staging)→ main(production)
+- feature/\* → develop(staging)→ release → main(production)
 
-現在、リモート環境を staging 以外に作ったりデプロイフローを整えており、リリースの高速化を目指し GitHub Flow に移行準備中です。
+develop にマージすると staging へのデプロイと E2E テストが走り、どちらも通ったコミットだけがリリース PR に入ります。
 
-- feature/\* → main(production)
+CI/CD の改善については、こちらの記事で紹介しています。
+
+https://zenn.dev/my_vision/articles/2026-ci-improvement
 
 ### 監視・運用
 
 - エラートラッキング: Bugsnag
-- 監視: CloudWatch
+- ログ・メトリクス監視: Datadog/CloudWatch
+- メール配信: SendGrid
+- 通知: Slack
 
 ### 開発ツール
 
-![dev tools](https://storage.googleapis.com/zenn-user-upload/ffbc13744f2d-20251217.png)
+![開発ツール](https://static.zenn.studio/user-upload/2aa4007c74f7-20261227.png)
 
 - デザイン: Figma
 - Coding Agent: Claude Code
@@ -223,7 +240,7 @@ https://zenn.dev/my_vision/articles/f49b33b4036078
 
 新しめなアプリケーションなのもあって、シンプルな構成を保っているのではないでしょうか？
 
-直近では AI Agents が機能・開発ともに、実現できる環境が立ちあがった年でした。
+2026 年はモバイルアプリのリリースに加えて、Temporal や LiteLLM Proxy など AI Agents を支える基盤づくりが進んだ年でした。
 
 <!-- textlint-disable ja-technical-writing/ja-no-mixed-period -->
 
