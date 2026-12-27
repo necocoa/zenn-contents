@@ -105,7 +105,6 @@ https://zenn.dev/my_vision/articles/f3dcb3e5f04b21
 - FW: Next.js/Astro
 - インフラ: Vercel
 - CSS: Tailwind CSS
-  - InVision は Chakra UI から移行中
 - GraphQL Client: Apollo/graphql-codegen
 - ユニットテスト: Vitest
 - E2E: Playwright
