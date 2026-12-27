@@ -66,14 +66,12 @@ https://zenn.dev/my_vision/articles/758a51b6e8a2aa
 - FW: Ruby on Rails
 - DB: Aurora/PostgreSQL
 - 非同期ジョブ: Sidekiq
-  - スケジュールジョブも利用
 - サーバ: ECS/Fargate
 - 検索: OpenSearch
 - KVS: ElastiCache/Redis
   - キャッシュ・メッセージキュー・GraphQL Subscription (Action Cable) のコネクション管理
 - 認証: Firebase Authentication
 - Storage: Cloud Storage for Firebase
-  - 認証と含めて、ストレージの操作がラクなため
 
 ### 開発環境
 
@@ -85,7 +83,7 @@ https://zenn.dev/my_vision/articles/758a51b6e8a2aa
 
 staging/local どちらも、そのデータを元に開発を進めることができるため、UX の確認やデバッグが非常にラクです。
 
-また、Ruby・Rails・Gem などほぼ最新になっており、アップデート作業も進んでいます。
+また、Ruby・Rails・Gem などはほぼ最新に保っています。
 
 ## フロントエンド
 
