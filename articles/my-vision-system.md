@@ -21,7 +21,7 @@ https://corporate.my-vision.co.jp/
 2026 年からは、採用企業と求職者が直接やりとりできる転職プラットフォームも提供しています。
 
 ![InVision と転職プラットフォームの 2 系統のプロダクト](https://static.zenn.studio/user-upload/665bf7bde571-20261227.png)
-_[Engineering Pitch Deck 2026](https://decks.my-vision.co.jp/engineering-pitch-deck)から_
+_採用ピッチデックから_
 
 今回は InVision で使っているシステム構成と活用している技術、開発の流れを紹介します！
 
