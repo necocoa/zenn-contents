@@ -118,7 +118,7 @@ InVision と各ブランドメディアの Next.js/Astro がモノレポ構成�
 
 https://turborepo.com/
 
-また、E2E テストは LLM を活用して Playwright を書かずに要件から E2E テストを実行できる環境もできています。
+また、E2E テストは、要件をもとに Claude Code が Playwright のテストを書く運用にしています。
 
 https://zenn.dev/my_vision/articles/8713fc4fde965c
 
