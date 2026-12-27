@@ -2,3 +2,12 @@ minimumReleaseAge: 10080
 savePrefix: ""
 allowBuilds:
   lefthook: true
+# 間接依存の脆弱性対応。textlint / cheerio が修正版に追従したら外す
+# domutils は 4 系にすると cheerio が動かなくなる（zenn preview が壊れる）ため上げていない
+overrides:
+  textlint>glob: ^14.0.6
+  cheerio>parse5: ^8.1.1
+  cheerio>parse5-htmlparser2-tree-adapter: 8.0.0 # 8.0.2 以降は domhandler 6 が必要で cheerio と合わない
+  cheerio>parse5-parser-stream: ^8.0.0
+  cheerio-select>css-what: ^8.1.0
+  css-select@5>css-what: ^8.1.0
