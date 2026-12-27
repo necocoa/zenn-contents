@@ -61,8 +61,6 @@ Ruby on Rails を使っており、メインのアプリケーションバック
 
 https://zenn.dev/my_vision/articles/758a51b6e8a2aa
 
-https://zenn.dev/my_vision/articles/37ea494a629590
-
 ### 主な技術
 
 - FW: Ruby on Rails
@@ -126,6 +124,10 @@ https://turborepo.com/
 
 https://zenn.dev/my_vision/articles/8713fc4fde965c
 
+共有の UI コンポーネントには VRT も導入しています。
+
+https://zenn.dev/my_vision/articles/6f9b30cec157f3
+
 ## モバイルアプリ
 
 ![モバイルアプリの構成図](https://static.zenn.studio/user-upload/4774554a9817-20261227.png)
@@ -133,6 +135,8 @@ https://zenn.dev/my_vision/articles/8713fc4fde965c
 転職したい方向けのモバイルアプリを、2026 年 7 月にリリースしました。
 
 React Native と Expo/EAS を使い、クロスプラットフォームで開発しています。
+
+https://zenn.dev/my_vision/articles/2bbf47bb0db842
 
 ### 主な技術
 
@@ -175,6 +179,8 @@ AI チャットアシスタントとして、担当候補者や求人のデー�
 チャット特有のストリーミング処理などは Vercel AI SDK を使い、Hono のバックエンド側では Tool Calling や添付ファイルの読み取りなどを行っています。
 
 必要な情報は Tool Calling を通して Rails のバックエンドから取得する形になっており、チャットマイクロサービスとして運用しています。
+
+https://zenn.dev/my_vision/articles/0423d3c09410ab
 
 ### 主な技術
 
