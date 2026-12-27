@@ -160,7 +160,7 @@ LLM の入出力のトレースには Langfuse を使い始めています。
 - Workflow: Temporal
 - LLM ゲートウェイ: LiteLLM Proxy
 - LLM のトレース: Langfuse
-- AI: Azure AI Foundry (GPT など)
+- AI: Azure AI Foundry (GPT・Claude など)
 - サーバ: ECS/Fargate
 - DB: Aurora・RDS/PostgreSQL
 
