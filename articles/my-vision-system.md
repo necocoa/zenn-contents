@@ -118,7 +118,10 @@ InVision と各ブランドメディアの Next.js/Astro がモノレポ構成�
 
 https://turborepo.com/
 
-また、E2E テストは、要件をもとに Claude Code が Playwright のテストを書く運用にしています。
+また、応募フォームなど重要な導線には E2E テストを用意しています。
+エンジニアは、操作の手順と確認したいことを自然言語で Markdown に書きます。
+それをもとに Claude Code が Playwright のテストコードを書き、動作確認や失敗したときの修正まで進めます。
+エンジニアはテストケースの設計とレビューに集中できます。
 
 https://zenn.dev/my_vision/articles/8713fc4fde965c
 
