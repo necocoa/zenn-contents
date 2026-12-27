@@ -28,7 +28,7 @@ _会社紹介資料から_
 
 まずはインフラと各アプリケーションの全体像です！
 
-![MyVision のシステム構成の全体図](https://static.zenn.studio/user-upload/bc81815e0cc8-20261227.png)
+![MyVision のシステム構成の全体図](https://static.zenn.studio/user-upload/02869a5e242a-20261227.png)
 
 ざっくりすると、このような構成になっています。
 
@@ -50,7 +50,7 @@ _会社紹介資料から_
 
 ## バックエンド
 
-![バックエンドの構成図](https://static.zenn.studio/user-upload/09f5cc9be6a3-20261227.png)
+![バックエンドの構成図](https://static.zenn.studio/user-upload/ee6da5c74826-20261227.png)
 
 Ruby on Rails を使っており、メインのアプリケーションバックエンドです。
 
@@ -91,7 +91,7 @@ staging/local どちらも、そのデータを元に開発を進めることが
 
 ## フロントエンド
 
-![フロントエンドの構成図](https://static.zenn.studio/user-upload/06a9c1926321-20261227.png)
+![フロントエンドの構成図](https://static.zenn.studio/user-upload/7daf5dc8428f-20261227.png)
 
 主に Next.js を使っています。InVision のほかに、各ブランドのメディアサイトや企業向け・求職者向け管理画面も開発しています。
 
@@ -186,7 +186,7 @@ https://ai-sdk.dev/
 
 ## データ分析基盤
 
-![データ分析基盤の構成図](https://static.zenn.studio/user-upload/5c3515ab6e12-20261227.png)
+![データ分析基盤の構成図](https://static.zenn.studio/user-upload/9ccd3a7a929a-20261227.png)
 
 - Aurora → S3(Parquet) → Storage Transfer Service → GCS(Parquet) → BigQuery(外部テーブル) → dbt → BigQuery(分析用テーブル)
 - Fluentd (ログ) → BigQuery
