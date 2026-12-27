@@ -114,8 +114,6 @@ InVision と各ブランドメディアの Next.js/Astro がモノレポ構成�
 
 全フロントの立ち上げや GraphQL のスキーマ型生成の codegen 実行だったり lint などを並列かつ、キャッシュも使いながら実行できるため、高速でとても快適です。
 
-https://turborepo.com/
-
 また、応募フォームなど重要な導線には E2E テストを用意しています。
 エンジニアは、操作の手順と確認したいことを自然言語で Markdown に書きます。
 それをもとに Claude Code が Playwright のテストコードを書き、動作確認や失敗したときの修正まで進めます。
@@ -164,8 +162,7 @@ LLM の入出力のトレースには Langfuse を使い始めています。
 - Workflow: Temporal
 - LLM ゲートウェイ: LiteLLM Proxy
 - LLM のトレース: Langfuse
-- AI: Azure AI Foundry
-  - GPT などのモデルを利用
+- AI: Azure AI Foundry (GPT など)
 - サーバ: ECS/Fargate
 - DB: Aurora・RDS/PostgreSQL
 
@@ -186,12 +183,9 @@ https://zenn.dev/my_vision/articles/0423d3c09410ab
 - FW: Hono
 - Chat: Vercel AI SDK
 - LLM ゲートウェイ: LiteLLM Proxy
-- AI: Azure AI Foundry
-  - GPT などのモデルを利用
+- AI: Azure AI Foundry (GPT など)
 - サーバ: ECS/Fargate
 - DB: Aurora/PostgreSQL
-
-https://ai-sdk.dev/
 
 ## データ分析基盤
 
@@ -209,9 +203,7 @@ Rails をはじめとした各アプリケーションのログも BigQuery に�
 
 ### CI/CD
 
-- CI/CD: GitHub Actions
-
-1 日に 5 回前後デプロイしています。
+GitHub Actions を使い、1 日に 5 回前後デプロイしています。
 
 - feature/\* → develop(staging)→ release → main(production)
 
