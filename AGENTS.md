@@ -36,7 +36,7 @@ pnpm format:fix    # 自動修正
 - 公開から 7 日たっていない版は入れない（`pnpm-workspace.yaml` の `minimumReleaseAge`）
 - 脆弱性は `pnpm audit` で確認する。`overrides` は、依存元が修正版に追従したら外す
 - 依存を変えたら、`pnpm dev` で記事が表示されることも確認する。cheerio まわりが壊れても `format:check` と `lint:check` は通る
-- workflow の `uses` を変えたら `gh actions-lock --no-narrow` で `.github/workflows/actions.lock` を更新する。デフォルト実行は SHA pin を tag に書き換える
+- workflow の `uses` はフルバージョンのタグで書き、コミット SHA は `.github/workflows/actions.lock` だけで持つ。`uses` を変えたら `gh actions-lock` で lockfile を更新する
 
 ## ブログレビュー
 
