@@ -1,0 +1,5 @@
+# workflow と lockfile の変更はオーナーが確認する
+/.github/ @necocoa
+/pnpm-lock.yaml @necocoa
+/pnpm-workspace.yaml @necocoa
+/package.json @necocoa

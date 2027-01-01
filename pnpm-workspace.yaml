@@ -1,3 +1,13 @@
+trustPolicy: no-downgrade
+# zenn-cli 経由の @vercel/* は、過去版に provenance があり現行版で失われている。
+# 7 日以上前の新しい版も provenance が戻っていないため、この 3 件だけ除外する
+trustPolicyExclude:
+  - "@vercel/cli-config@0.6.1"
+  - "@vercel/cli-exec@2.0.2"
+  - "@vercel/oidc@6.0.4"
+blockExoticSubdeps: true
+strictDepBuilds: true
+minimumReleaseAgeStrict: true
 minimumReleaseAge: 10080
 savePrefix: ""
 allowBuilds:
@@ -5,7 +15,7 @@ allowBuilds:
 # 間接依存の脆弱性対応。textlint / cheerio が修正版に追従したら外す
 # domutils は 4 系にすると cheerio が動かなくなる（zenn preview が壊れる）ため上げていない
 overrides:
-  textlint>glob: ^14.0.6
+  textlint>glob: ^15.0.12
   cheerio>parse5: ^8.1.1
   cheerio>parse5-htmlparser2-tree-adapter: 8.0.0 # 8.0.2 以降は domhandler 6 が必要で cheerio と合わない
   cheerio>parse5-parser-stream: ^8.0.0
