@@ -14,7 +14,6 @@ allowBuilds:
   lefthook: true
 # 間接依存の脆弱性対応。textlint / cheerio が修正版に追従したら外す
 # domutils は 4 系にすると cheerio が動かなくなる（zenn preview が壊れる）ため上げていない
-# glob 15.0.14 / minimatch 11.0.25 は公開から 7 日未満のため入れない（minimumReleaseAge）
 overrides:
   textlint>glob: ^15.0.12
   cheerio>parse5: ^8.1.1
